@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Techcombank Campus Ambassador</title>
+    <style>
+        body { font-family: sans-serif; background-color: #ca1417; text-align: center; padding: 20px; }
+        .container { max-width: 600px; margin: auto; background: #fff; padding: 30px; border-radius: 20px; }
+        .logo { max-width: 200px; margin-bottom: 20px; }
+        .btn { padding: 15px 30px; background: #000; color: #fff; border: none; border-radius: 25px; cursor: pointer; font-weight: bold; margin-top: 20px; }
+        .option { display: block; width: 100%; margin: 10px 0; padding: 12px; background: #fff5f5; border: 2px solid #ca1417; border-radius: 10px; cursor: pointer; text-align: left; }
+        .option:hover { background: #ca1417; color: #fff; }
+        /* Fix lỗi ảnh 1366x768 */
+        img { max-width: 100%; height: auto; border-radius: 10px; margin: 15px 0; }
+    </style>
+</head>
+<body>
+
+<div class="container" id="quiz">
+    <div id="content">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/7/7c/Techcombank_logo.png" class="logo">
+        <h1>Xin chào các Techcombank Campus Ambassador Tương Lai</h1>
+        <p>Cùng làm bài test xem bạn là nhóm nào nha!</p>
+        <button class="btn" onclick="startTest()">BẮT ĐẦU THÔI!</button>
+    </div>
+</div>
+
+<script>
+    const results = {
+        A: { name: "The Storyteller", img: "https://i.pinimg.com/736x/7a/2f/06/7a2f06dca1d91073f14106fe1a9d92be.jpg" },
+        B: { name: "The Community Builder", img: "https://i.pinimg.com/736x/b7/56/76/b75676055b1874169ab6349babe81506.jpg" },
+        C: { name: "The Event Driver", img: "https://i.pinimg.com/736x/f4/17/08/f41708ea9edc3366be85545d04c2c6c2.jpg" },
+        D: { name: "The Strategist", img: "https://i.pinimg.com/736x/af/81/e5/af81e51048e550a66f60550aea319a5a.jpg" },
+        E: { name: "The All-rounder", img: "https://i.pinimg.com/736x/95/70/40/95704065b4ad6e7b0ebc70600e89fd7f.jpg" }
+    };
+
+  const questions = [
+        { q: "1. CLB của bạn chuẩn bị tuyển thành viên. Việc đầu tiên bạn làm là...", a: {A: "Nghĩ concept video tuyển thành viên", B: "Rủ mọi người share bài và kéo tương tác", C: "Lên checklist và timeline chi tiết", D: "Nghĩ thông điệp cốt lõi của campaign", E: "Tổng hợp và điều phối kế hoạch tổng thể"} },
+        { q: "2. Một người bạn nhờ bạn hỗ trợ dự án. Bạn thường hỏi câu nào đầu tiên?", a: {A: "\"Tớ cần làm content dạng gì?\"", B: "\"Có cần tớ kết nối với ai không?\"", C: "\"Deadline dự án là khi nào?\"", D: "\"Mục tiêu cuối cùng của dự án là gì?\"", E: "\"Cụ thể tớ có thể hỗ trợ gì cho cậu?\""} },
+        { q: "3. Trong một buổi workshop, bạn thường giữ vai trò gì?", a: {A: "Người ghi lại khoảnh khắc, chụp ảnh quay phim", B: "Người bắt chuyện, làm quen với diễn giả và người tham dự", C: "Người chạy hậu trường, đảm bảo chương trình chạy đúng giờ", D: "Người quan sát, đánh giá xem chương trình có điểm gì hay cần cải thiện", E: "Người hỗ trợ bao quát, giải quyết các vấn đề phát sinh"} },
+        { q: "4. Điều gì khiến bạn cảm thấy hứng thú nhất khi tham gia CLB?", a: {A: "Được tự do sáng tạo nội dung, hình ảnh", B: "Được gặp gỡ, kết nối với nhiều người giỏi", C: "Được trực tiếp tổ chức và điều phối các sự kiện", D: "Được tư duy, giải quyết các vấn đề khó của campaign", E: "Được thử sức và học hỏi nhiều kỹ năng đa dạng"} },
+        { q: "5. Techcombank giao cho bạn nhiệm vụ quảng bá Career Tour. Bạn muốn nhận phần việc nào nhất?", a: {A: "Phụ trách kênh TikTok, tạo viral video", B: "Tổ chức các hoạt động Booth activation tại trường", C: "Điều phối tổng thể các hoạt động tại sự kiện", D: "Lên chiến lược và kế hoạch quảng bá tổng thể", E: "Quản lý chung, đảm bảo sự kết nối giữa các phần"} },
+        { q: "6. Một video bạn đăng tải chỉ nhận được 300 views. Phản xạ đầu tiên của bạn là gì?", a: {A: "Nghĩ rằng video chưa đủ bắt trend", B: "Cảm thấy nội dung chưa chạm được tới cảm xúc người xem", C: "Xem xét lại thời gian đăng bài đã hợp lý chưa", D: "Phân tích xem insight người xem có đúng không", E: "Cần đánh giá lại toàn bộ chiến lược truyền thông"} },
+        { q: "7. Nếu chỉ được mang theo MỘT kỹ năng duy nhất khi apply vào Techcombank, bạn sẽ chọn kỹ năng nào?", a: {A: "Creativity (Sáng tạo)", B: "Communication (Giao tiếp/Kết nối)", C: "Execution (Thực thi/Tổ chức)", D: "Strategic Thinking (Tư duy chiến lược)", E: "Leadership (Lãnh đạo/Điều phối)"} },
+        { q: "8. Bạn thích cảm giác nào nhất sau khi hoàn thành dự án?", a: {A: "Video mình làm lên xu hướng (viral)", B: "Có nhiều người nhớ tới và biết ơn mình", C: "Sự kiện diễn ra suôn sẻ, không có lỗi sai", D: "Ý tưởng tâm đắc của mình được áp dụng thành công", E: "Nhìn thấy cả team cùng nhau tiến bộ và thành công"} },
+        { q: "9. Leader giao cho bạn một việc gấp cần xử lý ngay. Bạn sẽ làm gì?", a: {A: "Bắt tay vào làm ngay lập tức", B: "Hỏi xem có ai trong team rảnh để hỗ trợ mình không", C: "Chia nhỏ công việc và phân bổ thời gian hợp lý", D: "Hỏi kỹ mục tiêu và kết quả mong đợi trước khi làm", E: "Xung phong nhận việc và tìm phương án giải quyết nhanh nhất"} },
+        { q: "10. Deadline đang đến rất sát. Bạn thường phản ứng thế nào?", a: {A: "Cày xuyên đêm để hoàn thành đúng hạn", B: "Động viên mọi người trong team cùng cố gắng", C: "Sắp xếp lại các công việc ưu tiên, cắt giảm cái không cần thiết", D: "Tìm cách tối ưu hóa quy trình để làm việc hiệu quả hơn", E: "Gánh vác phần việc khó khăn cùng team để về đích"} },
+        { q: "11. Bạn thích được mọi người khen ngợi về điều gì nhất?", a: {A: "Có gu thẩm mỹ và sự sáng tạo đỉnh", B: "Thân thiện, nhiệt tình, ai cũng quý", C: "Đáng tin cậy, giao việc gì cũng xong", D: "Có tầm nhìn xa và tư duy sắc bén", E: "Toàn diện, cái gì cũng biết và làm tốt"} },
+        { q: "12. Trong một buổi brainstorm ý tưởng, bạn thường đóng vai trò gì?", a: {A: "Người đưa ra những ý tưởng điên rồ, độc lạ", B: "Người khuấy động không khí, làm buổi họp vui vẻ", C: "Người ghi chép lại các ý tưởng và lên action plan", D: "Người tổng hợp, đánh giá tính khả thi của các ý tưởng", E: "Người kết nối các ý tưởng rời rạc thành một thể thống nhất"} },
+        { q: "13. Nếu lướt TikTok, bạn thường bị thu hút bởi nội dung gì nhất?", a: {A: "Video có kỹ thuật dựng/chuyển cảnh cực cuốn", B: "Các vlog chia sẻ câu chuyện cá nhân truyền cảm hứng", C: "Video hướng dẫn mẹo tăng năng suất, tips làm việc", D: "Các phân tích case study marketing, kinh doanh", E: "Tổng hợp nhiều loại nội dung bổ ích, giải trí"} },
+        { q: "14. Nếu được mở một kênh TikTok cá nhân, bạn sẽ làm về chủ đề gì?", a: {A: "Lifestyle, nghệ thuật, cái đẹp", B: "Daily vlog, chia sẻ cuộc sống", C: "Hậu trường công việc, quy trình làm ra sản phẩm", D: "Chia sẻ kiến thức, sách hay, quan điểm sống", E: "Đa dạng các chủ đề, tùy theo trend"} },
+        { q: "15. Bạn thường lưu lại một bài viết trên mạng xã hội vì lý do gì?", a: {A: "Vì visual đẹp, hình ảnh/video ấn tượng", B: "Vì caption hay, chạm đúng nỗi lòng", C: "Vì checklist hữu ích, có thể áp dụng ngay", D: "Vì ý tưởng mới mẻ, mở mang tầm mắt", E: "Vì cái gì cũng hay, lưu để dành xem dần"} },
+        { q: "16. Bạn cảm thấy ngưỡng mộ và muốn học hỏi từ creator nào hơn?", a: {A: "Người có kỹ năng chuyên môn đỉnh cao (edit, design)", B: "Người có khả năng ăn nói truyền cảm hứng", C: "Người chăm chỉ chia sẻ hành trình nỗ lực hàng ngày", D: "Người có tư duy sâu sắc, phân tích vấn đề hay", E: "Người cân bằng được mọi mặt trong cuộc sống và công việc"} },
+        { q: "17. Một thành viên trong team đang bị quá tải công việc. Bạn sẽ làm gì?", a: {A: "Chủ động nhận bớt phần việc của họ về mình", B: "Hỏi thăm, động viên tinh thần họ", C: "Ngồi lại sắp xếp lại timeline và phân bổ lại task", D: "Tìm nguyên nhân gốc rễ để giải quyết vấn đề quá tải", E: "Điều phối lại toàn bộ team để hỗ trợ bạn đó"} },
+        { q: "18. Cả team đang bị bí ý tưởng cho dự án lớn. Bạn sẽ làm gì?", a: {A: "Lướt TikTok, Instagram để tìm cảm hứng từ trend", B: "Hỏi ý kiến của nhiều người xung quanh (networking)", C: "Chia nhóm nhỏ để brainstorm tập trung", D: "Dành thời gian nghiên cứu sâu (research) về insight", E: "Đưa ra một hướng đi hoàn toàn mới mẻ, đột phá"} },
+        { q: "19. Nếu được chọn làm Leader của một dự án, bạn sẽ ưu tiên điều gì nhất?", a: {A: "Chất lượng sản phẩm đầu ra phải hoàn hảo", B: "Văn hóa team phải vui vẻ, đoàn kết", C: "Tiến độ dự án phải được đảm bảo đúng hạn", D: "Chiến lược của dự án phải vững chắc, đúng hướng", E: "Sự phát triển của từng thành viên trong team"} },
+        { q: "20. Bạn muốn mọi người nhớ đến mình với danh xưng nào nhất?", a: {A: "Một người sáng tạo (Creative)", B: "Một người truyền năng lượng (Connector)", C: "Một người thực thi (Doer)", D: "Một người có tầm nhìn (Visionary)", E: "Một người lãnh đạo toàn diện (Leader)"} },
+        { q: "21. Sự kiện Career Tour chuẩn bị khai mạc sau 30 phút thì trời đổ mưa to. Bạn sẽ làm gì?", a: {A: "Cầm máy quay ra ghi lại những khoảnh khắc ứng biến đó làm content", B: "Trấn an, hướng dẫn mọi người vào khu vực trú mưa", C: "Điều phối đội hậu trường chuyển booth vào trong nhà và setup lại", D: "Nghĩ ngay phương án thay đổi flow chương trình cho phù hợp", E: "Quản lý tình huống, phân công công việc cụ thể cho từng nhóm"} },
+        { q: "22. Techcombank muốn viral trên TikTok nhân dịp tuyển dụng. Ý tưởng đầu tiên nảy ra trong đầu bạn là gì?", a: {A: "Bắt một trend đang hot và biến tấu cho phù hợp", B: "Kể một câu chuyện truyền cảm hứng về nhân viên ngân hàng", C: "Tổ chức một hoạt động offline bất ngờ tại trường để quay clip", D: "Xây dựng một chiến dịch dài hạn với thông điệp sâu sắc", E: "Kết hợp tất cả các yếu tố trên vào một video tổng hợp"} },
+        { q: "23. Bạn thấy một bình luận tiêu cực, ném đá dưới bài đăng tuyển dụng của CLB. Bạn sẽ làm gì?", a: {A: "Trả lời khéo léo, hài hước để xoa dịu", B: "Inbox riêng để tìm hiểu nguyên nhân và giải quyết", C: "Báo cáo với Admin/Leader để xử lý", D: "Phân tích xem bình luận đó có ý đúng không để rút kinh nghiệm", E: "Giải quyết vấn đề một cách hài hòa, thấu đáo"} },
+        { q: "24. Nếu chỉ được chọn một câu duy nhất để mô tả bản thân, bạn sẽ chọn câu nào?", a: {A: "Mình thích tạo ra những thứ khiến mọi người phải dừng lại xem", B: "Mình thích tạo ra những kết nối giữa người với người", C: "Mình thích biến những kế hoạch trên giấy thành hiện thực", D: "Mình thích nhìn thấy bức tranh lớn và định hướng chiến lược", E: "Mình là một người đa năng, có thể đảm nhận nhiều vai trò"} }
+    ];
+
+    let currentQ = 0;
+    let score = {A: 0, B: 0, C: 0, D: 0, E: 0};
+
+    function startTest() {
+        currentQ = 0;
+        score = {A: 0, B: 0, C: 0, D: 0, E: 0};
+        showQ();
+    }
+
+    function showQ() {
+        if (currentQ >= questions.length) {
+            let winner = Object.keys(score).reduce((a, b) => score[a] > score[b] ? a : b);
+            document.getElementById('content').innerHTML = `
+                <h2>Bạn chính là: ${results[winner].name}</h2>
+                <img src="${results[winner].img}">
+                <button class="btn" onclick="location.reload()">Làm lại</button>`;
+            return;
+        }
+        let item = questions[currentQ];
+        let html = `<h3>${item.q}</h3>`;
+        for (let key in item.a) {
+            html += `<button class="option" onclick="pick('${key}')">${item.a[key]}</button>`;
+        }
+        document.getElementById('content').innerHTML = html;
+    }
+
+    function pick(choice) {
+        score[choice]++;
+        currentQ++;
+        showQ();
+    }
+</script>
+</body>
+</html>
